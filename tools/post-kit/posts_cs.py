@@ -129,6 +129,39 @@ def story_for(th, part, lines, image, pos, series):
              swipe_foot(th, STORY, "See post"))
     return frame(th, 0, 0, inner, sparkle(th["acc"], 190, "right:40px;top:840px;z-index:3"), STORY, label="NEW POST")
 
+def panel(rel, ground, label, pad=60, fit="contain", lab_col="#fff"):
+    pt = pad + 34   # leave a clear band at the top for the label
+    return (f'<div style="position:relative;border-radius:30px;overflow:hidden;background:{ground}">'
+            f'<img src="file://{HERE / rel}" style="position:absolute;left:{pad}px;right:{pad}px;top:{pt}px;bottom:{pad}px;'
+            f'width:calc(100% - {2*pad}px);height:calc(100% - {pt+pad}px);object-fit:{fit}">'
+            f'<span style="position:absolute;left:24px;top:22px;font-size:20px;font-weight:800;letter-spacing:.14em;'
+            f'text-transform:uppercase;color:{lab_col}">{label}</span></div>')
+
+def compare(left, right, top, h, cols="1fr 1fr"):
+    return (f'<div style="position:absolute;left:88px;right:88px;top:{top}px;height:{h}px;display:grid;'
+            f'grid-template-columns:{cols};gap:18px;z-index:2">{left}{right}</div>')
+
+def rebrand_cover(th, total, part, lines, visual, series):
+    inner = (visual + body(f'<span class="series">{series}</span>' + chip(part) + headline(lines, 128), bottom=190, gap=30) +
+             swipe_foot(th))
+    return fr(th, 1, total, inner, sparkle(th["acc"], 180, "right:40px;top:570px;z-index:3"))
+
+def pointer_visual(th, n, total, label, lines, points, note, visual):
+    """pointer_slide, but with any visual block (compare panels, circles) in the 190-520 band."""
+    pts = "".join(f'<li style="display:flex;gap:26px;padding:13px 0;border-top:2px solid {rgba(th["fg"], .25)}">'
+                  f'<b style="font-weight:800;min-width:44px;font-variant-numeric:tabular-nums">{i+1:02d}</b>'
+                  f'<span>{t}</span></li>' for i, t in enumerate(points))
+    lst = f'<ol style="list-style:none;width:100%;font-size:28px;line-height:1.28">{pts}</ol>'
+    inner = visual + body(f'<span class="small">{label}</span>' + headline(lines, 92) + lst,
+                          top=560, gap=20) + body(founder_note(th, note), bottom=80, gap=0)
+    return fr(th, n, total, inner)
+
+def avatar(rel, ground, label, size=250, scale="78%", lab_col="#fff"):
+    return (f'<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'
+            f'<div style="width:{size}px;height:{size}px;border-radius:50%;background:{ground};display:grid;place-items:center;overflow:hidden">'
+            f'<img src="file://{HERE / rel}" style="width:{scale};height:{scale};object-fit:contain"></div>'
+            f'<span style="font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:{lab_col}">{label}</span></div>')
+
 def logo_post(p):
     """Part 2: the client's logo alone, on its own brand ground."""
     inner = (f'<div style="position:absolute;inset:0;display:grid;place-items:center">'
@@ -216,6 +249,60 @@ def swarna_mitra():
         sparkle(T["white"], 170, "right:88px;top:220px")))
     s1.append(series_cta(A, 10, t1, [[("i", "Building")], [("b", "a store?")]], "Case study 01 · Next: the logo"))
 
+    # ---------------- Part 2: the identity (old logo → new logo) ----------------
+    MR = MAROON; CREAM = "#FBF6EC"
+    t2 = 8; s2 = []
+    s2.append(rebrand_cover(A, t2, "Part 2 · The identity",
+        [[("i", "Small changes,")], [("b", "big difference.")]],
+        compare(panel(SM + "old_logo_t.png", "#4F161E", "Before", 34),
+                panel(SM + "new_logo.png", "#4F161E", "After", 50), 190, 470),
+        series))
+    s2.append(pointer_visual(B, 2, t2, "Where we started",
+        [[("r", "An ornate")], [("b", "first logo.")]],
+        ["Heavy filigree above and below the name",
+         "Decorative swash letters that blur at small sizes",
+         "Nothing in the logo said what the brand sells"],
+        "Your first logo is a starting point, not a life sentence.",
+        compare(panel(SM + "old_logo_t.png", MR, "Old identity", 36), "", 190, 330, "1fr")))
+    s2.append(pointer_visual(A, 3, t2, "Where we landed",
+        [[("r", "Same soul,")], [("b", "sharper signature.")]],
+        ["Kept the maroon and gold customers already know",
+         "Added a lotus crest around an S monogram",
+         "Rebuilt the name in classic serif capitals, with a descriptor underneath"],
+        "Keep what customers already recognise. Change what holds you back.",
+        compare(panel(SM + "new_logo.png", CREAM, "New identity", 24, lab_col=MR), "", 190, 330, "1fr")))
+    s2.append(pointer_visual(B, 4, t2, "Change 01",
+        [[("r", "Letters you")], [("b", "can read.")]],
+        ["Swash capitals replaced with clean, classic serif capitals",
+         "Reads at a glance on a phone, a gift box or a price tag",
+         "Still feels heritage through the serifs and the gold"],
+        "If people can’t read your name, they can’t search for it.",
+        '<div style="position:absolute;left:88px;right:88px;top:190px;height:330px;display:grid;grid-template-rows:1fr 1fr;gap:14px;z-index:2">'
+        + panel(SM + "old_wordtext_t.png", MR, "Before", 18) + panel(SM + "new_wordtext.png", MR, "After", 26) + "</div>"))
+    s2.append(pointer_visual(A, 5, t2, "Change 02",
+        [[("r", "A mark that")], [("b", "stands alone.")]],
+        ["An S monogram inside a lotus crest",
+         "Works on its own as a profile picture, packaging seal or favicon",
+         "The full lockup comes out only when there is room"],
+        "Every brand needs a small version of itself.",
+        compare(panel(SM + "new_crest.png", CREAM, "The crest", 40, lab_col=MR), "", 190, 330, "1fr")))
+    s2.append(pointer_visual(B, 6, t2, "Change 03",
+        [[("r", "Say what")], [("b", "you sell.")]],
+        ["A descriptor line under the name: Pure Silver Jewelry",
+         "New visitors know the category in one look",
+         "It backs up the 925 silver promise on every touchpoint"],
+        "Can a stranger tell what you sell from your logo alone? If not, add a line.",
+        compare(panel(SM + "new_descriptor.png", MR, "The descriptor", 60), "", 190, 330, "1fr")))
+    s2.append(pointer_visual(A, 7, t2, "Change 04",
+        [[("r", "The profile")], [("b", "picture test.")]],
+        ["Instagram shows your logo in a small circle, about 110 pixels wide",
+         "The old wordmark shrinks into an unreadable strip",
+         "The new crest stays clear at the same size"],
+        "Check your logo at the size people actually see it.",
+        '<div style="position:absolute;left:88px;right:88px;top:200px;height:320px;display:flex;justify-content:center;gap:110px;z-index:2">'
+        + avatar(SM + "old_logo_t.png", "#4F161E", "Before", scale="86%") + avatar(SM + "new_crest.png", "#4F161E", "After", scale="70%") + "</div>"))
+    s2.append(series_cta(A, 8, t2, [[("i", "Is your logo")], [("b", "working small?")]], "Case study 01 · Next: social + performance"))
+
     # ---------------- Part 3: social + performance ----------------
     t3 = 10; s3 = []
     s3.append(cover(A, t3, "Part 3 · Social + performance",
@@ -266,7 +353,7 @@ def swarna_mitra():
 
     st1 = story_for(A, "Part 1 · The website", [[("i", "How we built")], [("r", "a heritage")], [("b", "jewellery store.")]],
                     SM + "hero.png", "72% 30%", series)
-    return dict(slug="swarna-mitra", part1=s1, part3=s3, story1=st1,
+    return dict(slug="swarna-mitra", part1=s1, part2=s2, part3=s3, story1=st1,
                 logo=SM + "logo_wordmark.png", logo_ground="#681F28", logo_w=900)
 
 PROJECTS = {"swarna-mitra": swarna_mitra}
@@ -279,7 +366,10 @@ if __name__ == "__main__":
         base = f"case-study-{p['slug']}"
         for i, h in enumerate(p["part1"], 1): jobs.append((h, OUT / f"{base}-part-1" / f"feed_{i:02d}.jpg", FEED))
         if p.get("story1"): jobs.append((p["story1"], OUT / f"{base}-part-1" / "story_01.jpg", STORY))
-        jobs.append((logo_post(p), OUT / f"{base}-part-2" / "feed_01.jpg", FEED))
+        if p.get("part2"):
+            for i, h in enumerate(p["part2"], 1): jobs.append((h, OUT / f"{base}-part-2" / f"feed_{i:02d}.jpg", FEED))
+        else:
+            jobs.append((logo_post(p), OUT / f"{base}-part-2" / "feed_01.jpg", FEED))
         for i, h in enumerate(p["part3"], 1): jobs.append((h, OUT / f"{base}-part-3" / f"feed_{i:02d}.jpg", FEED))
     (SP / "build").mkdir(exist_ok=True)
     render(jobs)
