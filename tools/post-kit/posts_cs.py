@@ -16,7 +16,8 @@ from kit import *
 HERE = pathlib.Path(__file__).resolve().parent
 # Case-study palette (Aman, 6 Dec 2026): maroon + white only. Maroon = Swarna Mitra logo ground.
 MAROON = "#681F28"
-A = dict(g=MAROON, fg=T["white"], acc=T["white"])   # maroon ground, white type
+GOLD = "#E4BC70"   # gold from the new Swarna Mitra logo
+A = dict(g=MAROON, fg=GOLD, acc=GOLD)               # maroon ground, gold type
 B = dict(g=T["white"], fg=MAROON, acc=MAROON)       # white ground, maroon type and shapes
 L = dict(g=T["white"], fg=MAROON, acc=MAROON)       # white ground for image-led slides
 def rgba(hexc, a):
@@ -129,7 +130,8 @@ def story_for(th, part, lines, image, pos, series):
              swipe_foot(th, STORY, "See post"))
     return frame(th, 0, 0, inner, sparkle(th["acc"], 190, "right:40px;top:840px;z-index:3"), STORY, label="NEW POST")
 
-def panel(rel, ground, label, pad=60, fit="contain", lab_col="#fff"):
+def panel(rel, ground, label, pad=60, fit="contain", lab_col=None):
+    lab_col = lab_col or GOLD
     pt = pad + 34   # leave a clear band at the top for the label
     return (f'<div style="position:relative;border-radius:30px;overflow:hidden;background:{ground}">'
             f'<img src="file://{HERE / rel}" style="position:absolute;left:{pad}px;right:{pad}px;top:{pt}px;bottom:{pad}px;'
@@ -156,7 +158,8 @@ def pointer_visual(th, n, total, label, lines, points, note, visual):
                           top=560, gap=20) + body(founder_note(th, note), bottom=80, gap=0)
     return fr(th, n, total, inner)
 
-def avatar(rel, ground, label, size=250, scale="78%", lab_col="#fff"):
+def avatar(rel, ground, label, size=250, scale="78%", lab_col=None):
+    lab_col = lab_col or GOLD
     return (f'<div style="display:flex;flex-direction:column;align-items:center;gap:18px">'
             f'<div style="width:{size}px;height:{size}px;border-radius:50%;background:{ground};display:grid;place-items:center;overflow:hidden">'
             f'<img src="file://{HERE / rel}" style="width:{scale};height:{scale};object-fit:contain"></div>'
@@ -246,7 +249,7 @@ def swarna_mitra():
               "Jewellery guide", "Customer care", "Blog", "B2B"], ("Customise", "Book an appointment"), A) +
         '<p class="para">Built on Shopify. Live at swarnamitra.store.</p>' +
         founder_note(A, "Every page needs one job. If you can’t name it, cut the page."),
-        sparkle(T["white"], 170, "right:88px;top:220px")))
+        sparkle(GOLD, 170, "right:88px;top:220px")))
     s1.append(series_cta(A, 10, t1, [[("i", "Building")], [("b", "a store?")]], "Case study 01 · Next: the logo"))
 
     # ---------------- Part 2: the identity (old logo → new logo) ----------------
@@ -348,7 +351,7 @@ def swarna_mitra():
         [[("r", "Traffic is")], [("b", "step one.")]],
         '<p class="para">Ads brought the right people to the store. The next brief is turning those visits into '
         'orders: faster checkout, more trust on product pages and retargeting the people who looked.</p>',
-        sparkle(T["white"], 170, "right:88px;top:220px")))
+        sparkle(GOLD, 170, "right:88px;top:220px")))
     s3.append(series_cta(A, 10, t3, [[("i", "Want this")], [("b", "for your brand?")]], "Case study 01 · complete"))
 
     st1 = story_for(A, "Part 1 · The website", [[("i", "How we built")], [("r", "a heritage")], [("b", "jewellery store.")]],
