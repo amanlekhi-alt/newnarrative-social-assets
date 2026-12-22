@@ -208,13 +208,22 @@ def build(k):
     return folder, slides, story
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or list(THEMES)
-    jobs = []
+    # White buttons/shapes on every slide and story (w4_effects.brighten), plus an animated cover
+    # feed_01.mp4 (seamless 6 s loop) that is posted as the first carousel item; feed_01.jpg stays as its fallback.
+    from w4_effects import brighten, animate_cover
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    keys = args or list(THEMES)
+    jobs, covers = [], []
     for k in keys:
         folder, slides, story = build(k)
+        slides = [brighten(h) for h in slides]; story = brighten(story)
         if (OUT / folder).exists(): shutil.rmtree(OUT / folder)
         for i, h in enumerate(slides):
             jobs.append((h, OUT / folder / f"feed_{i+1:02d}.jpg", FEED))
         jobs.append((story, OUT / folder / "story_01.jpg", STORY))
+        covers.append((slides[0], OUT / folder / "feed_01.mp4"))
     render(jobs)
     print("rendered", len(jobs))
+    if "--no-video" not in sys.argv:
+        for h, out in covers:
+            animate_cover(h, out); print("video", out.parent.name)

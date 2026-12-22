@@ -60,11 +60,14 @@ def entries():
     out = []
     for date, slug, n, music, body, tags in POSTS:
         folder = f"{date}-{slug}"
-        feed = [f"feed_{i:02d}.jpg" for i in range(1, n + 1)]
+        # First carousel item is the animated cover (6 s MP4 loop); feed_01.jpg is its still fallback.
+        feed = ["feed_01.mp4"] + [f"feed_{i:02d}.jpg" for i in range(2, n + 1)]
         out.append(dict(date=date, slug=slug, folder=folder, feed=feed, story="story_01.jpg",
                         tag_username="theamanlekhishow", music_suggestion=music,
                         caption=f"{body}\n\n{FOOT}{tags} {BASE_TAGS}",
                         feed_urls=[RAW + folder + "/" + f for f in feed],
+                        first_slide_is_video=True,
+                        cover_fallback_url=RAW + folder + "/feed_01.jpg",
                         story_url=RAW + folder + "/story_01.jpg",
                         post_time_ist="10:00"))
     return out
