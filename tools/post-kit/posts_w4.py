@@ -87,7 +87,7 @@ def p26():
                         sparkle(T["sky"], 150, "right:88px;top:230px"), 150))
     s.append(cta_slide(B, 9, total, [[("r", "Need a funnel")], [("b", "that converts?")]], T["charcoal"], T["sky"],
                        sparkle(T["charcoal"], 300, "right:-70px;top:150px")))
-    return "2026-12-24-what-a-sales-funnel-actually-is", s, st
+    return "2026-12-25-what-a-sales-funnel-actually-is", s, st
 
 def p27():
     """Five things to fix before 2027 — Editorial light (linen / ink, marigold seal)."""
@@ -107,7 +107,7 @@ def p27():
         s.append(step_slide(th, i + 2, total, num, tl, txt, asterisk(T["marigold"], 130, "right:88px;top:250px")))
     s.append(cta_slide(A, 7, total, [[("r", "Want us to")], [("b", "do the reset?")]], T["ink"], T["linen"],
                        seal(T["marigold"], 380, style="right:-110px;top:120px")))
-    return "2026-12-25-five-things-to-fix-before-2027", s, st
+    return "2026-12-26-five-things-to-fix-before-2027", s, st
 
 def p28():
     """Instagram limits unlabelled AI posts — Pink + ink."""
@@ -130,7 +130,7 @@ def p28():
     ], first=B)
     s.append(cta_slide(A, 8, total, [[("r", "Use AI")], [("b", "and keep trust.")]], T["ink"], T["pink"],
                        sparkle(T["ink"], 300, "right:-70px;top:150px")))
-    return "2026-12-26-label-ai-or-lose-reach", s, st
+    return "2026-12-27-label-ai-or-lose-reach", s, st
 
 def p29():
     """Above the fold — Cobalt + white."""
@@ -151,7 +151,7 @@ def p29():
     ])
     s.append(cta_slide(B, 8, total, [[("r", "Want a homepage")], [("b", "that works?")]], T["cobalt"], T["white"],
                        asterisk(T["cobalt"], 340, "right:-90px;top:140px")))
-    return "2026-12-27-what-goes-above-the-fold", s, st
+    return "2026-12-28-what-goes-above-the-fold", s, st
 
 def p30():
     """WhatsApp sales funnel — Triad (charcoal / lime)."""
@@ -172,7 +172,7 @@ def p30():
     ])
     s.append(cta_slide(A, 8, total, [[("r", "Set up WhatsApp")], [("b", "that sells.")]], T["lime"], T["charcoal"],
                        sparkle(T["lime"], 300, "right:-70px;top:150px")))
-    return "2026-12-28-turn-whatsapp-into-a-sales-funnel", s, st
+    return "2026-12-29-turn-whatsapp-into-a-sales-funnel", s, st
 
 def p31():
     """Landing page not converting — Tangerine + ink."""
@@ -197,7 +197,7 @@ def p31():
     ], first=B, shape=lambda c, sz, stl: pentomino(c, 44, [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)], stl))
     s.append(cta_slide(A, 8, total, [[("r", "Want a page")], [("b", "that converts?")]], T["ink"], T["tangerine"],
                        pentomino(T["ink"], 110, pent, "right:-60px;top:140px")))
-    return "2026-12-29-why-your-landing-page-isnt-converting", s, st
+    return "2026-12-30-why-your-landing-page-isnt-converting", s, st
 
 def p32():
     """AI prompts for business owners — Charcoal + sky."""
@@ -223,13 +223,13 @@ def p32():
                         sparkle(T["charcoal"], 150, "right:88px;top:230px"), 150))
     s.append(cta_slide(A, 8, total, [[("r", "Want AI set up")], [("b", "for your team?")]], T["sky"], T["charcoal"],
                        sparkle(T["sky"], 300, "right:-70px;top:150px")))
-    return "2026-12-30-ai-prompts-for-business-owners", s, st
+    return "2026-12-31-ai-prompts-for-business-owners", s, st
 
 def p33():
     """Plan 2027 on one page — Signature (charcoal + marigold)."""
     A = dict(g=T["charcoal"], fg=T["marigold"]); B = dict(g=T["marigold"], fg=T["charcoal"])
     total = 8; s = []
-    f, st = cover_cta(A, total, [[("i", "Plan your 2027")], [("r", "marketing on")], [("b", "one page.")]], "New Year’s Eve",
+    f, st = cover_cta(A, total, [[("i", "Plan your 2027")], [("r", "marketing on")], [("b", "one page.")]], "New year plan",
                       "Plan 2027 with us", *spk(T["marigold"]))
     s.append(f)
     steps_run(s, A, B, 2, total, [
@@ -242,7 +242,7 @@ def p33():
     ], first=B)
     s.append(cta_slide(A, 8, total, [[("r", "Want help")], [("b", "with the plan?")]], T["marigold"], T["charcoal"],
                        sparkle(T["marigold"], 300, "right:-70px;top:150px")))
-    return "2026-12-31-plan-your-2027-on-one-page", s, st
+    return "2027-01-01-plan-your-2027-on-one-page", s, st
 
 def p34():
     """Package your service — Editorial light (linen / ink, marigold seal)."""
@@ -265,7 +265,7 @@ def p34():
         s.append(step_slide(th, i + 3, total, num, tl, txt, asterisk(T["marigold"], 130, "right:88px;top:250px")))
     s.append(cta_slide(B, 8, total, [[("r", "Want help")], [("b", "shaping it?")]], T["linen"], T["ink"],
                        seal(T["marigold"], 380, style="right:-110px;top:120px")))
-    return "2027-01-01-package-your-service-so-it-sells", s, st
+    return "2027-01-02-package-your-service-so-it-sells", s, st
 
 def p35():
     """Template or custom website — Cobalt + white."""
@@ -288,7 +288,7 @@ def p35():
     ], first=B)
     s.append(cta_slide(A, 8, total, [[("r", "Not sure")], [("b", "which one?")]], T["white"], T["cobalt"],
                        asterisk(T["white"], 340, "right:-90px;top:140px")))
-    return "2027-01-02-template-or-custom-website", s, st
+    return "2027-01-03-template-or-custom-website", s, st
 
 def p36():
     """The sale is in the follow-up — Tangerine + ink."""
@@ -311,7 +311,7 @@ def p36():
     ], shape=lambda c, sz, stl: pentomino(c, 44, [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)], stl))
     s.append(cta_slide(A, 8, total, [[("r", "Want follow-ups")], [("b", "on autopilot?")]], T["ink"], T["tangerine"],
                        pentomino(T["ink"], 110, pent, "right:-60px;top:140px")))
-    return "2027-01-03-the-sale-is-in-the-follow-up", s, st
+    return "2027-01-04-the-sale-is-in-the-follow-up", s, st
 
 def p37():
     """Automate the boring parts — Triad (charcoal / lime)."""
@@ -332,7 +332,7 @@ def p37():
     ])
     s.append(cta_slide(A, 8, total, [[("r", "Want these")], [("b", "built for you?")]], T["lime"], T["charcoal"],
                        sparkle(T["lime"], 300, "right:-70px;top:150px")))
-    return "2027-01-04-automate-the-boring-parts", s, st
+    return "2027-01-05-automate-the-boring-parts", s, st
 
 def p38():
     """Six pages every business website needs — Pink + ink."""
@@ -351,7 +351,7 @@ def p38():
     ], first=B)
     s.append(cta_slide(A, 8, total, [[("r", "Ready to")], [("b", "build yours?")]], T["ink"], T["pink"],
                        sparkle(T["ink"], 300, "right:-70px;top:150px")))
-    return "2027-01-05-six-pages-every-business-website-needs", s, st
+    return "2027-01-06-six-pages-every-business-website-needs", s, st
 
 POSTS4 = dict(p25=p25, p26=p26, p27=p27, p28=p28, p29=p29, p30=p30, p31=p31,
               p32=p32, p33=p33, p34=p34, p35=p35, p36=p36, p37=p37, p38=p38)
